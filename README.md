@@ -1,6 +1,6 @@
 # pnn-paper-playbook
 
-An agent skill for photonic neural network (PNN) and optical computing research. It helps an AI agent that reads `SKILL.md` skills (Claude Code and the Claude app, Codex, Gemini CLI, Antigravity, GitHub Copilot, Cursor and others) plan, write, benchmark and revise PNN papers. It works from measured device and system parameters taken from 1,133 published papers.
+An agent skill for photonic neural network (PNN) and optical computing research. It helps an AI agent that reads `SKILL.md` skills (Claude Code and the Claude app, Codex, Gemini CLI, Antigravity, GitHub Copilot, Cursor and others) plan, write, benchmark and revise PNN papers. Version `3.6.0` pairs the original 19-class device/system parameter library (10,087 records from 1,133 papers) with a new **Gemini 4 Carbon Forensic Layer** covering **1,808 published PNN papers**, **34,111 four-tier parameter records**, **10,541 experimental-boundary caveats**, **5,424 referee attack vectors**, and **1,303 flagship Fig. 1 visual audits (390 structured 3D CAD rendering recipes)**.
 
 The source library holds 1,475 papers from 1989 to 2026 (46 *Nature* / *Science*, 126 *Nature* sub-journal, 280 *Nature Communications* / *Science Advances* and 1,023 other high-impact journal papers). It was assembled in October and November 2026.
 
@@ -16,6 +16,8 @@ The source library holds 1,475 papers from 1989 to 2026 (46 *Nature* / *Science*
 | `references/metrics_sota.md`, `Metrics_SOTA_table.xlsx` | SOTA ledgers for 11 platforms × 7 metrics, with measured and projected values kept apart. |
 | other `references/*.md` | Reviewer playbook (concern codes C1–C14 from 2,241 referee comments), global groups directory, house styles of leading groups, figure archetypes, checklists, physics and training notes, writing templates. |
 | `scripts/pnn_research_toolkit.py` | 13 sub-commands; needs only Python 3.8 or later and its standard library. |
+| `references/forensics_v2/` & `references/forensics_v2_summary.md` | **v3.6.0 Forensic Layer** (copyright-safe compressed JSONL metadata, zero paper text/images): 1,808 published PNN papers, 34,111 4-tier parameter records (`19,729` measured, `7,900` simulated, `3,714` derived-from-measured, `2,768` projected), 10,541 experimental-boundary caveats, 5,424 referee attack vectors, and 1,303 Fig. 1 layout audits including 390 structured 3D rendering recipes. |
+| `scripts/pnn_forensics_v2.py` | 6 sub-commands (`stats`, `paper`, `param`, `attack`, `fig3d`, `traps`) over `references/forensics_v2/`; Python 3.8+ standard library only. |
 
 The 13 sub-commands are `lit-search`, `related-work`, `sota-table`, `energy-latency-audit`, `referee-simulator`, `reviewer-finder`, `figure-blueprint`, `draft-linter`, `atlas`, `materials`, `coverage`, `benchmark` and `idea-gen`.
 
@@ -89,6 +91,10 @@ python scripts/pnn_research_toolkit.py benchmark --task Fashion-MNIST --platform
 python scripts/pnn_research_toolkit.py lit-search --platform MRR --tier T1,T2 --top 10
 python scripts/pnn_research_toolkit.py sota-table --platform MZI
 python scripts/pnn_research_toolkit.py draft-linter my_draft.md
+python scripts/pnn_forensics_v2.py stats
+python scripts/pnn_forensics_v2.py param "TOPS/W" --status measured --limit 15
+python scripts/pnn_forensics_v2.py attack "thermal crosstalk" --limit 10
+python scripts/pnn_forensics_v2.py fig3d "microring" --limit 10
 ```
 
 `atlas`, `materials`, `coverage` and `benchmark` also take `--tsv`, and `idea-gen` takes `--json`, for machine-readable output.
@@ -114,10 +120,10 @@ The facts and bibliographic metadata of the cited papers are not claimed. When y
 
 ## Citation
 
-See `CITATION.cff`, or cite as: Zhihao Ren, *pnn-paper-playbook: an agent skill and parameter dataset for photonic neural network research*, version 3.5.0, 2026, https://github.com/ZhihaoRenKevin/pnn-paper-playbook.
+See `CITATION.cff`, or cite as: Zhihao Ren, *pnn-paper-playbook: an agent skill and parameter dataset for photonic neural network research*, version 3.6.0, 2026, https://github.com/ZhihaoRenKevin/pnn-paper-playbook.
 
 ## 中文简介
 
-这是一个光子神经网络 / 光计算方向的 agent skill。它帮你规划和撰写论文，选期刊档次，预判和回复审稿意见，也能查询从 1,133 篇已发表论文里整理出的器件与系统参数。不含论文和审稿文件的原文。参数记录保留数值、单位、状态、条件、页码和 DOI，可以逐条回到原文核对。代码采用 MIT 许可，文档和数据采用 CC BY 4.0 许可。
+这是一个光子神经网络 / 光计算方向的 agent skill。v3.6.0 在原有 19 类器件与系统参数表（1,133 篇论文、10,087 条记录）与 15 个 T1/T2 写作/作图/回复审稿子技能基础上，新增 **Gemini 4 Carbon 深度法证层**：覆盖 **1,808 篇已发表 PNN 论文**、**34,111 条四级证据参数记录**（严格区分实测 / 实测拼接推导 / 仿真 / 外推）、**10,541 条实验边界避坑**、**5,424 条审稿攻击角度**以及 **1,303 张顶刊 Fig. 1 构图与 390 套结构化 3D 渲染配方**（`scripts/pnn_forensics_v2.py` 离线零依赖秒查）。不含论文原文、图注原文、审稿原文或图片；所有记录保留数值、单位、状态、条件、页码与 DOI，可逐条回到原文核对。代码采用 MIT 许可，文档和数据采用 CC BY 4.0 许可。
 
 它符合 Agent Skills 格式，可以装进 Claude Code、Claude 网页版与桌面版、Codex、Gemini CLI、Antigravity、GitHub Copilot、Cursor 等支持 `SKILL.md` 的 agent，装法见上面的 Install。工具只需要 Python 3.8 以上，不用另装任何包。

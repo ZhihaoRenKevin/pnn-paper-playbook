@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.6.0 (2026-12-08): Gemini 4 Carbon Forensic Layer (`references/forensics_v2/`)
+
+**Contents**
+- Expanded PNN coverage to **1,808 published PNN / optical computing papers** (`P0` flagship *Nature*/*Science*/*Nature* subjournals, `P1` *Nat. Commun.*/*Sci. Adv.*/*Optica*/*LSA*/*PRL*/*PRX*, and top `P2` journals) with copyright-safe structured metadata (`references/forensics_v2/pnn_papers_forensics_v2.jsonl.gz`).
+- Added **34,111 four-tier structured parameter records** (`references/forensics_v2/pnn_parameters_v2.jsonl.gz`) separating `measured` (19,729), `simulated` (7,900), `derived_from_measured` (3,714), and `projected` (2,768) values with conditions, page numbers, and DOIs (no verbatim paper text).
+- Added **10,541 experimental-boundary caveats**, **5,424 referee attack vectors**, and **1,303 flagship Fig. 1 visual craft audits** including **390 structured 3D CAD rendering recipes** (`references/forensics_v2/pnn_fig1_craft_v2.jsonl.gz`, no images or verbatim captions).
+- Added standalone zero-dependency CLI `scripts/pnn_forensics_v2.py` (`stats`, `paper`, `param`, `attack`, `fig3d`, `traps`) and summary digest `references/forensics_v2_summary.md`.
+
+## 3.5.0 (2026-11-20): 15 dedicated T1/T2 writing, figure & rebuttal companion skills
+- Added 15 standalone actionable companion skills under `skills/` (strictly calibrated on T1/T2 research articles with `2.0x` native-English weighting, zero verbatim paper/review text).
+
 ## 3.4.1 (2026-11-16): first public release
 
 **Contents**

@@ -1,9 +1,9 @@
 ---
 name: pnn-paper-playbook
-description: Use for photonic neural network and optical computing research, including planning, writing, illustrating or revising a paper, picking its journal tier, predicting and answering reviewers, and looking up measured device and system parameters, materials, benchmarks, coverage gaps, novelty, grant KPIs and new ideas from a 1,475-paper library.
+description: Use for photonic neural network and optical computing research, including planning, writing, illustrating or revising a paper, picking its journal tier, predicting and answering reviewers, and looking up measured device and system parameters, materials, benchmarks, coverage gaps, novelty, grant KPIs, Fig. 1 3D rendering recipes, and new ideas from 1,808 published papers (34,111 structured forensic records).
 ---
 
-# PNN Paper Playbook (Photonic Neural Networks & Optical Computing — v3.5.0)
+# PNN Paper Playbook (Photonic Neural Networks & Optical Computing — v3.6.0)
 
 > **About the data.** This skill carries no text from the papers or from peer-review files. Each parameter record gives value, unit, status, conditions, page and DOI (`references/citations.csv`), so every number can be checked against the paper. Paths such as `00_Index/`, `08_Reading_Notes/`, `_work/`, `Peer_review_statistics.md` and the audit files under `verification/` refer to the source library the data were compiled from, which is not distributed; sub-commands that need it say so (§19).
 
@@ -31,6 +31,11 @@ Built from the PNN literature library (`<PNN_LIBRARY_ROOT>/`, see `08_Reading_No
     - Figures & Data Visuals: `skills/pnn-t1t2-figure-color/`, `pnn-t1t2-figure-caption/`, `pnn-t1t2-figure-arrangement/`, `pnn-t1t2-data-presentation/`
     - Cross-Domain Writing Polish & Tech Naming: `skills/low-aigc-nondefensive-writing/`, `skills/sci-tech-naming/`
 <!-- v3.5-t1t2-companion-skills end -->
+<!-- v3.6-forensic-layer begin -->
+- **Gemini 4 Carbon Forensic Parameter, Referee-Attack & Fig. 1 3D Craft Layer (`v3.6.0`, `references/forensics_v2/`):**
+  - Bundled copyright-safe structured metadata covering **`1,808` published PNN papers** (`P0` flagship + `P1` *Nat. Commun./Sci. Adv./Optica/LSA/PRL/PRX* + top `P2` journals), **`34,111` 4-tier parameter records** (`19,729` `measured`, `7,900` `simulated`, `3,714` `derived_from_measured`, `2,768` `projected`), **`10,541` experimental-boundary caveats**, **`5,424` structured referee attack vectors**, and **`1,303` flagship Fig. 1 craft audits** (**`390` structured 3D CAD camera/lighting/HEX recipes**).
+  - Query directly with zero external dependencies via `scripts/pnn_forensics_v2.py` (`stats`, `paper`, `param --status`, `attack`, `fig3d`, `traps`) and read the summary in `references/forensics_v2_summary.md` (§25).
+<!-- v3.6-forensic-layer end -->
 - **Division of labour:** this skill decides *what* goes where and *why*; sentence-level voice, figure layout and grant or talk framing (§23) belong to your own writing, figure and proposal workflows.
 - **Tier weights when rules conflict (`R4.2`):** **T1** (*Nature*, *Science*) `1.00` · **T2** (*Nature* subjournals) `0.70` · **T3** (*Nat. Commun.*, *Sci. Adv.*) `0.45` · **T4** (`04_T4_IF_ranked`) `0.25`. Rules are tagged **[T1]**, **[T1–T2]**, **[T1–T3]** (consensus) or **[T3]/[T4]**.
 <!-- v3.4 begin §0 -->
@@ -343,4 +348,24 @@ classes: A1, A2, A3, A4, A5, A6, B1, B2, C1, D1, D2, E1, E2, E3, F1, G1, H1, I1,
 no idea card for these filters: no recipe applies, or every matching branch already has 2 or more measured papers (check `benchmark` / `coverage` / `atlas` for the measured state)
 ```
 <!-- v3.4 end §24 -->
+
+---
+
+## 25. Gemini 4 Carbon Forensic Layer (`v3.6.0` — `references/forensics_v2/`)
+<!-- v3.6 begin §25 -->
+Use `scripts/pnn_forensics_v2.py` (Python 3.8+ standard library only, reading `references/forensics_v2/*.jsonl.gz` relative to this skill folder) whenever you need 4-tier physical-evidence separation (`measured` vs `derived_from_measured` vs `simulated` vs `projected`), hidden experimental-boundary traps, paper-specific referee attack vectors, or reproducible Fig. 1 3D CAD rendering recipes:
+
+```bash
+python scripts/pnn_forensics_v2.py stats
+python scripts/pnn_forensics_v2.py paper "diffractive silicon" --limit 10
+python scripts/pnn_forensics_v2.py param "TOPS/W" --status measured --limit 15
+python scripts/pnn_forensics_v2.py param "TOPS/W" --status derived_from_measured --limit 10
+python scripts/pnn_forensics_v2.py attack "thermal crosstalk" --limit 10
+python scripts/pnn_forensics_v2.py fig3d "microring" --limit 10
+python scripts/pnn_forensics_v2.py traps "not used here" --limit 10
+```
+
+- **Integrity rule:** `derived_from_measured` records flag headline claims assembled by multiplying separately measured specs (e.g., single-cell footprint × isolated high-speed test rate × WDM channel count) that were not demonstrated simultaneously. Never cite a `derived_from_measured` or `projected` value as a direct system measurement; check the `condition`, `page`, and `doi` against the original paper.
+- **Copyright note:** Only structured factual values, synthesized experimental/visual audits, page numbers, and DOIs are distributed; no verbatim paper text, captions, or figures are included. See `references/forensics_v2_summary.md`.
+<!-- v3.6 end §25 -->
 
