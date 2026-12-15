@@ -5,7 +5,11 @@ description: Actionable T1/T2 PNN Figure Color selection, palette assignment, an
 
 # How to Choose and Revise T1/T2 PNN Figure Colors (`pnn-t1t2-figure-color`)
 
-Use this skill to pick cohesive, publication-grade `#HEX` palettes and fix cluttered or colorblind-unsafe figures before rendering in Matplotlib, Origin, or Blender. Calibrated pixel-by-pixel across `520` published T1/T2 research figure pages (`0` T3/T4).
+Use this skill to pick cohesive, publication-grade `#HEX` palettes and fix cluttered or colorblind-unsafe figures before rendering in Matplotlib, Origin, or Blender. Calibrated pixel-by-pixel across `520` published T1/T2 research figure pages (`0` T3/T4) + **14 cropped flagship Fang Lu / Harish Bhaskaran / Chaoran Huang / Zhihao Ren exemplars** ([`references/all9_9100_cielab_pixel_benchmark.md`](./references/all9_9100_cielab_pixel_benchmark.md), `median C* = 14–26`, `dead_black < 0.10%`).
+
+> **Direct Fang / Bhaskaran / Huang Morandi Ink Palette (Default for `nature_plot_suite.py`)**:
+> `FBH_DATA_PALETTE = ["#4E79A7", "#D96B64", "#5FA899", "#DFAA52", "#9A7EB8", "#79A8C4", "#2B303A"]`
+> (Steel-Blue, Soft Coral, Sage-Mint, Matte Gold, Fang Lavender, Sky-Cyan, Charcoal — all pure monochrome `#1A1D24` text, ZERO rainbow titles, ZERO `#FF0000/#00FF00/#0000FF` CSS primaries!)
 
 ---
 
@@ -21,6 +25,7 @@ Keep hardware materials muted (`C* <= 30`) so optical beams and data curves pop 
 - **TiN / Au electrodes & heaters**: `#D4A359` (matte warm gold) or `#C88D48`
 - **PCM (`GST`/`GSST`/`Sb2Se3`) active patch**: `#8F4B6E` (muted plum-berry)
 - **Canvas background**: Strictly pure white `#FFFFFF` (maintain `60-68%` open whitespace across the figure page).
+- **Monochrome Text & Borderless Annotation Iron Rule (2026-12-15 Permanent)**: Semantic color locking applies strictly to **physical optical paths, 3D materials, and data curves** — **NEVER to annotation fonts or text boxes**! ALL callout text, 3D labels, flowchart titles, and schematic notes MUST use **pure black / dark charcoal Arial (`#000000` / `#1A1D24`, muted `#4B5563` for secondary subtext)** with thin dark-grey hairline leader lines (`0.5–0.75 pt`). Strictly **BAN** rainbow-colored text titles, colored borders/rounded card frames around labels/blocks, colored numbered bubble pills, and colored accent bars.
 
 ### Layer 2: 1D Data-Curve Semantic Palette (Refined T1/T2 Empirical Medoids)
 Use **3-5 high-contrast, colorblind-safe ink colors** (`C* ~ 40-58`, never neon `#FF0000` / `#00FF00` / `#0000FF`) and lock **one color = one physical quantity/wavelength** across the entire manuscript + SI:
@@ -62,3 +67,11 @@ Every curve pair must achieve **Machado Deuteranopia & Protanopia `Delta-E >= 15
 
 ## 4. References & CLI
 - Journal palettes & HEX sheets: [`references/t1t2_journal_palettes_and_exemplars.md`](./references/t1t2_journal_palettes_and_exemplars.md) and [`references/t1t2_color_corpus.jsonl`](./references/t1t2_color_corpus.jsonl).
+
+---
+
+<!-- cpu-9100-cielab-v1 begin -->
+## All-9-Library 9,100-Paper Exact `float64` CIELAB Pixel Benchmark (`2026-12-12 12:57 UTC`)
+- **Full-Corpus Pixel Census (`9,100` papers)**: `P0` Nature/Science (`n=886`): `75.3%` pure-white BG, `78.1%` whitespace, `0.44%` dead-black, `min ΔE=19.3`, `min CVD ΔE=9.9`; `P1` T1/T2 (`n=1,700`): `75.6%` pure-white BG, `78.4%` whitespace, `0.37%` dead-black, `min ΔE=19.1`, `min CVD ΔE=10.2`.
+- **Reference**: `references/all9_9100_cielab_pixel_benchmark.md` (aggregate corpus benchmark).
+<!-- cpu-9100-cielab-v1 end -->

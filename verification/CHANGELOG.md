@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.7.0 (2026-12-16): Full-Corpus `P0–P3` PNN Forensic Expansion, Fig. 1 3D Doubling & Companion Craft Refresh
+
+**Contents**
+- Expanded copyright-safe PNN forensic layer (`references/forensics_v2/`) to **2,513 published PNN / optical computing papers** (`P0`: 428, `P1`: 874, `P2`: 506, `P3`: 705; `+39%` over v3.6.0) using Gemini 4 Frontier (`P0–P2` primary) + calibrated local `Qwen4-35B-A3B` (`P3` & Fig. 1 completion).
+- Expanded four-tier structured parameter records to **43,628** (`26,385` `measured`, `9,559` `simulated`, `4,513` `derived_from_measured`, `3,171` `projected`), **12,707 experimental-boundary caveats**, and **7,633 referee attack vectors**.
+- Nearly doubled Fig. 1 visual craft audits to **2,515** (`+93%`) and more than doubled structured 3D CAD rendering recipes to **937** (`+140%`; zero images or verbatim captions).
+- Updated companion skills (`pnn-t1t2-figure-color`, `pnn-t1t2-figure-caption`, `low-aigc-nondefensive-writing`, `sci-tech-naming`) with pixel-calibrated Morandi palettes (`median C* = 14–26`, monochrome text discipline) and 9,100-paper caption, stylometry, and acronym-collision benchmarks.
+
 ## 3.6.0 (2026-12-08): Gemini 4 Carbon Forensic Layer (`references/forensics_v2/`)
 
 **Contents**

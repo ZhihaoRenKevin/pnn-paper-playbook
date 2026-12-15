@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Standalone zero-dependency CLI for the PNN Paper Playbook v3.6.0 Forensic Layer.
+Standalone zero-dependency CLI for the PNN Paper Playbook v3.7.0 Forensic Layer.
 Reads copyright-safe structured metadata bundled under `references/forensics_v2/`:
   - pnn_papers_forensics_v2.jsonl.gz  (paper-level reality audits & referee attack vectors)
   - pnn_parameters_v2.jsonl.gz        (4-tier measured/derived/simulated/projected records)
@@ -65,7 +65,7 @@ def cmd_stats(_args):
         if fg.get("has_3d_render"):
             n_3d += 1
 
-    print("PNN Paper Playbook v3.6.0 Forensic Layer Summary (Copyright-Safe Metadata)")
+    print("PNN Paper Playbook v3.7.0 Forensic Layer Summary (Copyright-Safe Metadata)")
     print(f"  Published PNN Papers : {n_papers:,} ({dict(tiers)})")
     print(f"  Parameter Records    : {n_params:,}")
     for st in ("measured", "simulated", "derived_from_measured", "projected"):
@@ -212,7 +212,7 @@ def cmd_traps(args):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="PNN Paper Playbook v3.6.0 Forensic Layer CLI (copyright-safe metadata)")
+    ap = argparse.ArgumentParser(description="PNN Paper Playbook v3.7.0 Forensic Layer CLI (copyright-safe metadata)")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("stats", help="Show corpus, 4-tier parameter, and Fig.1 3D recipe counts")
