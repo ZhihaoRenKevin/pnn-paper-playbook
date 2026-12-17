@@ -1,9 +1,9 @@
 ---
 name: pnn-paper-playbook
-description: Use for photonic neural network and optical computing research, including planning, writing, illustrating or revising a paper, picking its journal tier, predicting and answering reviewers, and looking up measured device and system parameters, materials, benchmarks, coverage gaps, novelty, grant KPIs, Fig. 1 3D rendering recipes, and new ideas from 2,517 published papers (43,666 structured forensic records).
+description: Use for photonic neural network and optical computing research, including planning, writing, illustrating or revising a paper, picking its journal tier, predicting and answering reviewers, and looking up measured device and system parameters, materials, benchmarks, coverage gaps, novelty, grant KPIs, Fig. 1 3D rendering recipes, and new ideas from 2,517 published papers (45,399 structured forensic records).
 ---
 
-# PNN Paper Playbook (Photonic Neural Networks & Optical Computing — v3.7.1)
+# PNN Paper Playbook (Photonic Neural Networks & Optical Computing — v3.7.2)
 
 > **About the data.** This skill carries no text from the papers or from peer-review files. Each parameter record gives value, unit, status, conditions, page and DOI (`references/citations.csv`), so every number can be checked against the paper. Paths such as `00_Index/`, `08_Reading_Notes/`, `_work/`, `Peer_review_statistics.md` and the audit files under `verification/` refer to the source library the data were compiled from, which is not distributed; sub-commands that need it say so (§19).
 
@@ -32,8 +32,8 @@ Built from the PNN literature library (`<PNN_LIBRARY_ROOT>/`, see `08_Reading_No
     - Cross-Domain Writing Polish & Tech Naming: `skills/low-aigc-nondefensive-writing/`, `skills/sci-tech-naming/`
 <!-- v3.5-t1t2-companion-skills end -->
 <!-- v3.6-forensic-layer begin -->
-- **Full-Corpus Forensic Parameter, Referee-Attack & Fig. 1 3D Craft Layer (`v3.7.1`, `references/forensics_v2/`):**
-  - Bundled copyright-safe structured metadata covering **`2,517` published PNN papers** (`P0` flagship + `P1` *Nat. Commun./Sci. Adv./Optica/LSA/PRL/PRX* + `P2` Wiley/ACS/Optica/IEEE + `P3` long-tail), **`43,666` 4-tier parameter records** (`26,385` `measured`, `9,559` `simulated`, `4,513` `derived_from_measured`, `3,171` `projected`), **`12,707` experimental-boundary caveats**, **`7,633` structured referee attack vectors**, and **`2,517` flagship Fig. 1 craft audits** (**`937` structured 3D CAD camera/lighting/HEX recipes**).
+- **Full-Corpus Forensic Parameter, Referee-Attack & Fig. 1 3D Craft Layer (`v3.7.2`, `references/forensics_v2/`):**
+  - Bundled copyright-safe structured metadata covering **`2,517` published PNN papers** (`P0` flagship + `P1` *Nat. Commun./Sci. Adv./Optica/LSA/PRL/PRX* + `P2` Wiley/ACS/Optica/IEEE + `P3` long-tail), **`45,399` 4-tier parameter records** (`26,039` `measured`, `10,742` `simulated`, `5,004` `derived_from_measured`, `3,614` `projected`), **`13,973` experimental-boundary caveats**, **`7,582` structured referee attack vectors**, and **`2,517` flagship Fig. 1 craft audits** (**`937` structured 3D CAD camera/lighting/HEX recipes**).
   - Query directly with zero external dependencies via `scripts/pnn_forensics_v2.py` (`stats`, `paper`, `param --status`, `attack`, `fig3d`, `traps`) and read the summary in `references/forensics_v2_summary.md` (§25).
 <!-- v3.6-forensic-layer end -->
 - **Division of labour:** this skill decides *what* goes where and *why*; sentence-level voice, figure layout and grant or talk framing (§23) belong to your own writing, figure and proposal workflows.
@@ -351,7 +351,7 @@ no idea card for these filters: no recipe applies, or every matching branch alre
 
 ---
 
-## 25. Full-Corpus Forensic Layer (`v3.7.1` — `references/forensics_v2/`)
+## 25. Full-Corpus Forensic Layer (`v3.7.2` — `references/forensics_v2/`)
 <!-- v3.6 begin §25 -->
 Use `scripts/pnn_forensics_v2.py` (Python 3.8+ standard library only, reading `references/forensics_v2/*.jsonl.gz` relative to this skill folder) whenever you need 4-tier physical-evidence separation (`measured` vs `derived_from_measured` vs `simulated` vs `projected`), hidden experimental-boundary traps, paper-specific referee attack vectors, or reproducible Fig. 1 3D CAD rendering recipes:
 
