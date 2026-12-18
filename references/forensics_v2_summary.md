@@ -4,21 +4,21 @@
 
 ## 1. Corpus Coverage & Four-Tier Measurement Integrity Audit
 
-- **Published PNN papers audited:** **`2,396`** (`P0`: `429`, `P1`: `812`, `P2`: `476`, `P3`: `679`)
-- **Structured parameter records:** **`43,165`** (strictly separated into 4 physical-evidence tiers):
-  - `measured` (directly measured in stated configuration): **`24,798`** (`57.4%`)
-  - `simulated` (FDTD / FEM / CMT / software emulation): **`10,320`** (`23.9%`)
-  - `derived_from_measured` (calculated by multiplying separately measured specs, e.g., unit-cell footprint × isolated modulation rate × WDM count): **`4,633`** (`10.7%`)
-  - `projected` (future platform migration / array-scale extrapolation): **`3,414`** (`7.9%`)
-- **Experimental-boundary caveats cataloged:** **`13,215`** (off-chip lasers/EDFAs/modulators/PDs, coupling loss, digital post-processing/ReLU/FC layers, conceptual-vs-actual chip discrepancies)
-- **Structured referee attack vectors cataloged:** **`7,219`** (3 concrete kill-shot review angles per paper)
-- **Flagship Fig. 1 visual craft audits:** **`2,396`** figures, including **`893` structured 3D CAD/rendering recipes** (`89.4%` studio light/white ground vs `10.6%` dark-field; `91.4%` full-body 3/4 isometric/perspective vs `8.6%` cutaway/cross-section)
+- **Published PNN papers audited:** **`2,298`** (`P0`: `428`, `P1`: `741`, `P2`: `460`, `P3`: `669`)
+- **Structured parameter records:** **`41,269`** (strictly separated into 4 physical-evidence tiers):
+  - `measured` (directly measured in stated configuration): **`23,688`** (`57.4%`)
+  - `simulated` (FDTD / FEM / CMT / software emulation): **`9,969`** (`24.2%`)
+  - `derived_from_measured` (calculated by multiplying separately measured specs, e.g., unit-cell footprint × isolated modulation rate × WDM count): **`4,376`** (`10.6%`)
+  - `projected` (future platform migration / array-scale extrapolation): **`3,236`** (`7.8%`)
+- **Experimental-boundary caveats cataloged:** **`12,600`** (off-chip lasers/EDFAs/modulators/PDs, coupling loss, digital post-processing/ReLU/FC layers, conceptual-vs-actual chip discrepancies)
+- **Structured referee attack vectors cataloged:** **`6,925`** (3 concrete kill-shot review angles per paper)
+- **Flagship Fig. 1 visual craft audits:** **`2,298`** figures, including **`867` structured 3D CAD/rendering recipes** (`89.4%` studio light/white ground vs `10.6%` dark-field; `91.6%` full-body 3/4 isometric/perspective vs `8.4%` cutaway/cross-section)
 
 ## 2. Top Photonic Platforms Audited
 
 | Primary Platform | Papers Audited |
 | :--- | ---: |
-| Silicon-on-insulator (SOI) | 20 |
+| Silicon-on-insulator (SOI) | 19 |
 | Silicon-on-Insulator (SOI) | 11 |
 | thin-film lithium niobate (TFLN) | 3 |
 | Silicon-on-insulator (SOI, 220 nm Si / 2 um BOX) | 2 |
@@ -47,6 +47,6 @@ python scripts/pnn_forensics_v2.py traps "not used here" --limit 10
 
 ## 4. Bundled Data Files (`references/forensics_v2/`)
 
-- `pnn_papers_forensics_v2.jsonl.gz` (`8.14 MB`): `2,396` paper-level forensic cards (platform, experimental reality audit, off-chip & digital steps, scaling bottlenecks, strengths, referee attack vectors, DOI).
-- `pnn_parameters_v2.jsonl.gz` (`3.90 MB`): `43,165` structured parameter records with 4-tier evidence status, conditions, page numbers, and DOIs (no verbatim paper text).
-- `pnn_fig1_craft_v2.jsonl.gz` (`1.59 MB`): `2,396` Fig. 1 layout & color audits including `893` reproducible 3D camera/lighting/material-HEX recipes (no images or verbatim captions).
+- `pnn_papers_forensics_v2.jsonl.gz` (`7.74 MB`): `2,298` paper-level forensic cards (platform, experimental reality audit, off-chip & digital steps, scaling bottlenecks, strengths, referee attack vectors, DOI).
+- `pnn_parameters_v2.jsonl.gz` (`3.71 MB`): `41,269` structured parameter records with 4-tier evidence status, conditions, page numbers, and DOIs (no verbatim paper text).
+- `pnn_fig1_craft_v2.jsonl.gz` (`1.53 MB`): `2,298` Fig. 1 layout & color audits including `867` reproducible 3D camera/lighting/material-HEX recipes (no images or verbatim captions).

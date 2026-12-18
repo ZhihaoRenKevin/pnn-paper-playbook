@@ -31,7 +31,7 @@
 每张候选卡固定输出七个栏目（机读模式 `--json` 输出对应的结构化字段）：
 
 1. **`【1 空白】`（`row` 与 `contrast_row`）**：给出触发该卡片的派生表原行全部关键统计（R3 同时列出最优实测材料族对照行）。使用者应核查该行的单位组与记录数，确认不是单篇异常口径造成的假性空白。
-2. **`【2 前作】`（`prior_work`）**：按实测极值、仿真极值、预测极值及同格其余记录的优先级列出最接近前作（同篇论文去重），附 `record_id`、文件名 `stem`、页码与 DOI。使用者必须回到 `references/PNN_params/<代号>_records.jsonl` 与原文核对完整段落、实验装置及 `condition`、`note` 字段，在引言与对比表中正面引用并具体区分这些最近似工作（C1）。
+2. **`【2 前作】`（`prior_work`）**：按实测极值、仿真极值、预测极值及同格其余记录的优先级列出最接近前作（同篇论文去重），附 `record_id`、文件名 `stem`、页码与原文引句片段。使用者必须回到 `references/PNN_params/<代号>_records.jsonl` 与原文核对完整段落、实验装置及 `condition`、`note` 字段，在引言与对比表中正面引用并具体区分这些最近似工作（C1）。
 3. **`【3 器件参数】`（`target_params`）**：列出同类别同标签（不足时补全类 `*` 汇总行；R3 取对照材料族同类别行；R4 取 J 类对应平台行）的实测中位数（`measured_median`）与实测极值（`best_measured`，带 `record_id`）。立项定指标时，实测中位数代表领域常规基线，实测极值代表单项竞争前沿；严禁把不同器件在不同偏置或波段下测得的单项极值拼成不自洽的指标组合。
 4. **`【4 审稿人会问】`（`reviewer`）——使用者须补充具体抗辩与实验设计**：
    - 工具仅按配方列出四项高频审稿关切编号及标题（R1 对应 C10、C11、C6、C1；R2 对应 C10、C6、C4、C12；R3 对应 C11、C1、C4、C2；R4 对应 C7、C8、C9、C10）。
@@ -57,11 +57,10 @@ classes: A1, A2, A3, A4, A5, A6, B1, B2, C1, D1, D2, E1, E2, E3, F1, G1, H1, I1,
 - recipe: R3 | material_family: Sb2Se3 | code: A3 | param: levels (bits, direction: max) | papers_measured: 0 | best_measured:  ()
 - contrast_row: material_family: GST (Ge2Sb2Te5 and doped GST) | code: A3 | param: levels (bits) | papers_measured: 1 | best_measured: 5 (exceeding 5 bits, A3-7dde1ba5bd9f)
 【2 前作】
-- A3-4dc4c3c54aa6 | Advanced Optical Materials_26V14_11_2502670_High‐Precision, Large‐Bandwidth, Multimode Nonvolatile Photonic Neural Network Based on Phase‐Change Metasurface | page: 2 | doi: 10.1002/adom.202502670
-- A3-06eb1a743971 | Laser & Photonics Reviews_25V20_6_2501846_Back‐End‐Of‐Line Integrated Non‐Volatile Reconfigurable Devices for Programmable Photonic Integrated Circuits | page: 7 | doi: 10.1002/lpor.202501846
-- A3-21437a377eab | Advanced Photonics_23V5_046004_Electrically programmable phase-change photonic memory for optical neural networks with nanoseconds in situ training capability | page: 4 | doi: 10.1117/1.ap.5.4.046004
-- A3-5af30f0a7fac | Optica_26V13_2228_Nonvolatile photonic emulator based on phase-change coupled waveguide arrays | page: 1 | doi: 10.1364/optica.605248
-- A3-60efdcd91d64 | Nature Nanotechnology_22V17_842_Ultra-low-energy programmable non-volatile silicon photonics based on phase-change materials with graphene heaters | page: 6 | doi: 10.1038/s41565-022-01153-w
+- A3-06eb1a743971 | Laser & Photonics Reviews_25V20_6_2501846_Back‐End‐Of‐Line Integrated Non‐Volatile Reconfigurable Devices for Programmable Photonic Integrated Circuits | page: 7 | quote: "Afterward, a crystallization process surpassing 6-bit precision (>64 distinguishable levels) is observed in conditions with longer durations (>1.6 ms)."
+- A3-21437a377eab | Advanced Photonics_23V5_046004_Electrically programmable phase-change photonic memory for optical neural networks with nanoseconds in situ training capability | page: 4 | quote: "Among them, 28 levels were distin- guishable after the transmission change is converted to the linear region, which can be used for info storage for optical comput- ing."
+- A3-5af30f0a7fac | Optica_26V13_2228_Nonvolatile photonic emulator based on phase-change coupled waveguide arrays | page: 1 | quote: "Local optical programming provides 105 experimentally accessed nonvolatile configurations, equivalent to approxi- mately 6.7 bits by configuration count."
+- A3-60efdcd91d64 | Nature Nanotechnology_22V17_842_Ultra-low-energy programmable non-volatile silicon photonics based on phase-change materials with graphene heaters | page: 6 | quote: "Fourteen phase levels were attained by increasing the programming energy from 6 nJ to 9.5 nJ, with the phase increasing linearly with the programming energy."
 【3 器件参数】
 - GST (Ge2Sb2Te5 and doped GST) | A3 | pulse_width (μs, min) | papers_measured: 37 | median: 0.1 | best: 3.5e-08 (35 fs, A3-dd691bc45b63)
 - GST (Ge2Sb2Te5 and doped GST) | A3 | switching_energy (pJ, min) | papers_measured: 28 | median: 502.5 | best: 0.224 (224 fJ to 3.8 pJ, A3-f0fd89de9b93)
@@ -91,7 +90,7 @@ classes: A1, A2, A3, A4, A5, A6, B1, B2, C1, D1, D2, E1, E2, E3, F1, G1, H1, I1,
 - recipe: R3 | material_family: Sb2Se3 | code: A5 | param: linewidth (nm, direction: min) | papers_measured: 0 | best_measured:  ()
 - contrast_row: material_family: Si (SOI, doped, amorphous) | code: A5 | param: linewidth (nm) | papers_measured: 12 | best_measured: 0.019 (FWHM - 0.019 - nm, A5-1de64eff20b7)
 【2 前作】
-- A5-587c65ad6bfa | Laser & Photonics Reviews_25V20_6_2501846_Back‐End‐Of‐Line Integrated Non‐Volatile Reconfigurable Devices for Programmable Photonic Integrated Circuits | page: 4 | doi: 10.1002/lpor.202501846
+- A5-587c65ad6bfa | Laser & Photonics Reviews_25V20_6_2501846_Back‐End‐Of‐Line Integrated Non‐Volatile Reconfigurable Devices for Programmable Photonic Integrated Circuits | page: 4 | quote: "As shown in Figure 2b,c, a narrow and highly attenuated stop band (extinction ratio > 30 dB, 3-dB bandwidth < 0.1 nm) is achieved because the resonance is initially in a state of near- critical coupli"
 【3 器件参数】
 - Si (SOI, doped, amorphous) | A5 | channel_count (rings, max) | papers_measured: 44 | median: 10 | best: 256 (16 × 16, A5-79ae3890e698)
 - Si (SOI, doped, amorphous) | A5 | extinction_ratio (dB, max) | papers_measured: 35 | median: 20 | best: 55 (55 dB, A5-660fad46d799)
@@ -121,7 +120,7 @@ classes: A1, A2, A3, A4, A5, A6, B1, B2, C1, D1, D2, E1, E2, E3, F1, G1, H1, I1,
 - recipe: R3 | material_family: Sb2Se3 | code: E2 | param: bandwidth (nm, direction: max) | papers_measured: 0 | best_measured:  ()
 - contrast_row: material_family: Si (SOI, doped, amorphous) | code: E2 | param: bandwidth (nm) | papers_measured: 12 | best_measured: 6000 (7.5- to 13.5-μm, E2-fef0c8056636)
 【2 前作】
-- E2-b9ba214e3fb0 | Light Science & Applications_25V14_182_Nonlocal phase-change metaoptics for reconfigurable nonvolatile image processing | page: 4 | doi: 10.1038/s41377-025-01841-x
+- E2-b9ba214e3fb0 | Light Science & Applications_25V14_182_Nonlocal phase-change metaoptics for reconfigurable nonvolatile image processing | page: 4 | quote: "Therefore, our dual function metasurface has 50 nm bandwidth in theory."
 【3 器件参数】
 - Si (SOI, doped, amorphous) | E2 | bandwidth (nm, max) | papers_measured: 12 | median: 60 | best: 6000 (7.5- to 13.5-μm, E2-fef0c8056636)
 - Si (SOI, doped, amorphous) | E2 | resolution (μm, min) | papers_measured: 12 | median: 5.695 | best: 2 (smallest width of approximately 2 μm, E2-eafaddf856fb)
@@ -155,8 +154,8 @@ classes: D1, D2
 【1 空白】
 - recipe: R1 | code: D2 (optoelectronic nonlinear activation) | platform: PD_amplifier | papers: 2 | papers_with_measured: 1 | sim_or_pred_only: 1 | records: 7
 【2 前作】
-- D2-285ae4bbfe44 | ACS Photonics_24_Neuromorphic Network with Photonic Weighting and Photoelectronic Nonlinear Activation Based on SOA and APD | page: 3 | doi: 10.1021/acsphotonics.4c01083
-- D2-3e22cb27a47f | Photonics Research_23V12_85_Scalable orthogonal delay-division multiplexed OEO artificial neural network trained for TI-ADC equalization | page: 13 | doi: 10.1364/prj.493888
+- D2-285ae4bbfe44 | ACS Photonics_24_Neuromorphic Network with Photonic Weighting and Photoelectronic Nonlinear Activation Based on SOA and APD | page: 3 | quote: "The relationship between the output photovoltage and the input optical power exhibits a hyperbolic tangent (tanh) function."
+- D2-3e22cb27a47f | Photonics Research_23V12_85_Scalable orthogonal delay-division multiplexed OEO artificial neural network trained for TI-ADC equalization | page: 13 | quote: "The hidden and the output layers both use a sigmoid acti- vation function defined to have rails at 0 and V π, with V π the voltage required to induce a π phase shift in the following phase modulator."
 【3 器件参数】
 - D2 | platform: PD_amplifier | bandwidth (GHz, max) | papers_measured: 1 | median: 8 | best: 8 (8 GHz, D2-8e5277d7c49c)
 - D2 | *: * | bandwidth (GHz, max) | papers_measured: 8 | median: 1.7025 | best: 12 (more than 12 GHz, D2-b3d8f6181f43)
@@ -180,8 +179,8 @@ classes: D1, D2
 【1 空白】
 - recipe: R2 | code: D1 (all-optical nonlinear elements) | material: thermo_optic_bistable | param: threshold (W/cm2, direction: min) | papers_measured: 1 | best_measured: 10000 (0.1 mW/ μm2, D1-a15fa97fb0aa) | best_simulated: 630 (D1-5c9665e9d123) | best_predicted:  ()
 【2 前作】
-- D1-a15fa97fb0aa | Nano Letters_26V26_1403_High-Resolution and Ultralow-Power Nonlinear Image Processing with Passive High-Quality Factor Metasurfaces | page: 6 | doi: 10.1021/acs.nanolett.5c05424
-- D1-7b5b2e28e7a9 | Nature Nanotechnology_26V21_932_Optical multistability in a compact microcavity enabled by near-exceptional coupling | page: 6 | doi: 10.1038/s41565-026-02197-y
+- D1-a15fa97fb0aa | Nano Letters_26V26_1403_High-Resolution and Ultralow-Power Nonlinear Image Processing with Passive High-Quality Factor Metasurfaces | page: 6 | quote: "We emphasize here the threshold intensity separating linear and nonlinear behavior is only 0.1 mW/ μm2, which is 2 to 3 orders of magnitude lower than any previous point-wise thresholding structure.20"
+- D1-7b5b2e28e7a9 | Nature Nanotechnology_26V21_932_Optical multistability in a compact microcavity enabled by near-exceptional coupling | page: 6 | quote: "Overall, the measure- ments are consistent with theory and reveal a multistability threshold of 240 μW (–6.2 dBm)."
 【3 器件参数】
 - D1 | material: thermo_optic_bistable | threshold (W/cm2, min) | papers_measured: 1 | median: 52000 | best: 10000 (0.1 mW/ μm2, D1-a15fa97fb0aa)
 - D1 | material: thermo_optic_bistable | threshold (mW, min) | papers_measured: 1 | median: 0.24 | best: 0.24 (240 μW, D1-7b5b2e28e7a9)
@@ -209,7 +208,7 @@ classes: D1, D2
 - recipe: R3 | material_family: 2D semiconductors (all: TMDs, BP, In2Se3, MXene …) | code: D2 | param: energy_per_activation (fJ, direction: min) | papers_measured: 0 | best_measured:  ()
 - contrast_row: material_family: III-V (InP, GaAs, InGaAs, AlGaAs, GaN, AlN …) | code: D2 | param: energy_per_activation (fJ) | papers_measured: 2 | best_measured: 3.2 (3.2 fJ bit–1, D2-ed5c7a553cf4)
 【2 前作】
-- D2-a1409a8be6de | Nature Communications_24V15_2433_Broadband nonlinear modulation of incoherent light using a transparent optoelectronic neuron array | page: 8 | doi: 10.1038/s41467-024-46387-5
+- D2-a1409a8be6de | Nature Communications_24V15_2433_Broadband nonlinear modulation of incoherent light using a transparent optoelectronic neuron array | page: 8 | quote: "Taking this modest estimation of 100 Hz as the device speed, the total power consumption can be calculated as 69 fJ per nonlinear activation."
 【3 器件参数】
 - III-V (InP, GaAs, InGaAs, AlGaAs, GaN, AlN …) | D2 | bandwidth (GHz, max) | papers_measured: 2 | median: 5.65 | best: 8 (8 GHz, D2-8e5277d7c49c)
 - III-V (InP, GaAs, InGaAs, AlGaAs, GaN, AlN …) | D2 | energy_per_activation (fJ, min) | papers_measured: 2 | median: 101.6 | best: 3.2 (3.2 fJ bit–1, D2-ed5c7a553cf4)

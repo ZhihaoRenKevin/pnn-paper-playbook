@@ -13,7 +13,6 @@ classes: A1, A2, A3, A4, A5, A6, B1, B2, C1, D1, D2, E1, E2, E3, F1, G1, H1, I1,
 - recipe: R3 | material_family: Sb2Se3 | code: A3 | param: levels (bits, direction: max) | papers_measured: 0 | best_measured:  ()
 - contrast_row: material_family: GST (Ge2Sb2Te5 and doped GST) | code: A3 | param: levels (bits) | papers_measured: 1 | best_measured: 5 (exceeding 5 bits, A3-7dde1ba5bd9f)
 【2 前作】
-- A3-4dc4c3c54aa6 | Advanced Optical Materials_26V14_11_2502670_High‐Precision, Large‐Bandwidth, Multimode Nonvolatile Photonic Neural Network Based on Phase‐Change Metasurface | page: 2 | doi: 10.1002/adom.202502670
 - A3-06eb1a743971 | Laser & Photonics Reviews_25V20_6_2501846_Back‐End‐Of‐Line Integrated Non‐Volatile Reconfigurable Devices for Programmable Photonic Integrated Circuits | page: 7 | doi: 10.1002/lpor.202501846
 - A3-21437a377eab | Advanced Photonics_23V5_046004_Electrically programmable phase-change photonic memory for optical neural networks with nanoseconds in situ training capability | page: 4 | doi: 10.1117/1.ap.5.4.046004
 - A3-5af30f0a7fac | Optica_26V13_2228_Nonvolatile photonic emulator based on phase-change coupled waveguide arrays | page: 1 | doi: 10.1364/optica.605248
