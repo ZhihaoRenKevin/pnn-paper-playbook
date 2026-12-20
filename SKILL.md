@@ -3,7 +3,7 @@ name: pnn-paper-playbook
 description: Use for photonic neural network and optical computing research, including planning, writing, illustrating or revising a paper, picking its journal tier, predicting and answering reviewers, and looking up measured device and system parameters, materials, benchmarks, coverage gaps, novelty, grant KPIs, Fig. 1 3D rendering recipes, and new ideas from 2,298 strictly integrity-screened published papers (42,155 structured forensic records + 9,155 purged legacy 19-class records).
 ---
 
-# PNN Paper Playbook (Photonic Neural Networks & Optical Computing — v3.7.6)
+# PNN Paper Playbook (Photonic Neural Networks & Optical Computing — v3.7.7)
 
 > **About the data.** This skill carries no text from the papers or from peer-review files. Each parameter record gives value, unit, status, conditions, page and DOI (`references/citations.csv`), so every number can be checked against the paper. Paths such as `00_Index/`, `08_Reading_Notes/`, `_work/`, `Peer_review_statistics.md` and the audit files under `verification/` refer to the source library the data were compiled from, which is not distributed; sub-commands that need it say so (§19).
 
@@ -32,8 +32,8 @@ Built from the PNN literature library (`<PNN_LIBRARY_ROOT>/`, see `08_Reading_No
     - Cross-Domain Writing Polish & Tech Naming: `skills/low-aigc-nondefensive-writing/`, `skills/sci-tech-naming/`
 <!-- v3.5-t1t2-companion-skills end -->
 <!-- v3.6-forensic-layer begin -->
-- **Full-Corpus Forensic Parameter, Referee-Attack & Fig. 1 3D Craft Layer (`v3.7.6`, `references/forensics_v2/`):**
-  - Bundled strictly integrity-screened, copyright-safe structured metadata covering **`2,298` published PNN papers** (`P0` flagship + `P1` *Nat. Commun./Sci. Adv./Optica/LSA/PRL/PRX* + `P2` Wiley/ACS/Optica/IEEE + `P3` long-tail; `99.3%` Gemini Frontier full-text upgraded; 219 PNN files quarantined; legacy 19-class tables, derived atlases, SOTA tables & `pnn-t1t2-*` corpora fully purged to `1,368` clean papers / `9,155` records), **`42,155` 4-tier parameter records** (`23,476` `measured`, `10,594` `simulated`, `4,617` `derived_from_measured`, `3,468` `projected`), **`13,251` experimental-boundary caveats**, **`6,896` structured referee attack vectors**, and **`2,298` flagship Fig. 1 craft audits** (**`854` structured 3D CAD camera/lighting/HEX recipes**; `100%` P0+P1 + top P2 Gemini Frontier Vision).
+- **Full-Corpus Forensic Parameter, Referee-Attack & Fig. 1 3D Craft Layer (`v3.7.7`, `references/forensics_v2/`):**
+  - Bundled strictly integrity-screened, copyright-safe structured metadata covering **`2,298` published PNN papers** (`P0` flagship + `P1` *Nat. Commun./Sci. Adv./Optica/LSA/PRL/PRX* + `P2` Wiley/ACS/Optica/IEEE + `P3` long-tail; `99.3%` Gemini Frontier full-text upgraded; 219 PNN files quarantined; legacy 19-class tables, derived atlases, SOTA tables & `pnn-t1t2-*` corpora fully purged to `1,368` clean papers / `9,155` records), **`42,155` 4-tier parameter records** (`23,476` `measured`, `10,594` `simulated`, `4,617` `derived_from_measured`, `3,468` `projected`), **`13,251` experimental-boundary caveats**, **`6,896` structured referee attack vectors**, and **`2,298` flagship Fig. 1 craft audits** (**`837` structured 3D CAD camera/lighting/HEX recipes**; `1,372` / `59.7%` Gemini Frontier Vision covering `100%` P0+P1 + top `P2`).
   - Query directly with zero external dependencies via `scripts/pnn_forensics_v2.py` (`stats`, `paper`, `param --status`, `attack`, `fig3d`, `traps`) and read the summary in `references/forensics_v2_summary.md` (§25).
 <!-- v3.6-forensic-layer end -->
 - **Division of labour:** this skill decides *what* goes where and *why*; sentence-level voice, figure layout and grant or talk framing (§23) belong to your own writing, figure and proposal workflows.
@@ -351,7 +351,7 @@ no idea card for these filters: no recipe applies, or every matching branch alre
 
 ---
 
-## 25. Full-Corpus Forensic Layer (`v3.7.6` — `references/forensics_v2/`)
+## 25. Full-Corpus Forensic Layer (`v3.7.7` — `references/forensics_v2/`)
 <!-- v3.6 begin §25 -->
 Use `scripts/pnn_forensics_v2.py` (Python 3.8+ standard library only, reading `references/forensics_v2/*.jsonl.gz` relative to this skill folder) whenever you need 4-tier physical-evidence separation (`measured` vs `derived_from_measured` vs `simulated` vs `projected`), hidden experimental-boundary traps, paper-specific referee attack vectors, or reproducible Fig. 1 3D CAD rendering recipes:
 
