@@ -12,7 +12,7 @@
   - `projected` (future platform migration / array-scale extrapolation): **`3,468`** (`8.2%`)
 - **Experimental-boundary caveats cataloged:** **`13,251`** (off-chip lasers/EDFAs/modulators/PDs, coupling loss, digital post-processing/ReLU/FC layers, conceptual-vs-actual chip discrepancies)
 - **Structured referee attack vectors cataloged:** **`6,896`** (3 concrete kill-shot review angles per paper)
-- **Flagship Fig. 1 visual craft audits:** **`2,298`** figures, including **`837` structured 3D CAD/rendering recipes** (`77.7%` studio light/white ground vs `22.3%` dark-field; `89.0%` full-body 3/4 isometric/perspective vs `11.0%` cutaway/cross-section)
+- **Flagship Fig. 1 visual craft audits:** **`2,298`** figures, including **`837` structured 3D CAD/rendering recipes** (`77.5%` studio light/white ground vs `22.5%` dark-field; `88.6%` full-body 3/4 isometric/perspective vs `11.4%` cutaway/cross-section)
 
 ## 2. Top Photonic Platforms Audited
 
@@ -49,4 +49,4 @@ python scripts/pnn_forensics_v2.py traps "not used here" --limit 10
 
 - `pnn_papers_forensics_v2.jsonl.gz` (`8.31 MB`): `2,298` paper-level forensic cards (platform, experimental reality audit, off-chip & digital steps, scaling bottlenecks, strengths, referee attack vectors, DOI).
 - `pnn_parameters_v2.jsonl.gz` (`3.90 MB`): `42,155` structured parameter records with 4-tier evidence status, conditions, page numbers, and DOIs (no verbatim paper text).
-- `pnn_fig1_craft_v2.jsonl.gz` (`2.07 MB`): `2,298` Fig. 1 layout & color audits including `837` reproducible 3D camera/lighting/material-HEX recipes (no images or verbatim captions).
+- `pnn_fig1_craft_v2.jsonl.gz` (`2.09 MB`): `2,298` Fig. 1 layout & color audits including `837` reproducible 3D camera/lighting/material-HEX recipes (no images or verbatim captions).
